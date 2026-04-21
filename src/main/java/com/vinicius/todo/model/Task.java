@@ -5,6 +5,8 @@ import java.time.format.DateTimeFormatter;
 
 public class Task {
 
+    public static final DateTimeFormatter FORMATTER =  DateTimeFormatter.ofPattern("yyyy.MM.dd HH:mm:ss");
+
     private String descricao;
     private String prioridade;
     private boolean concluida;
@@ -20,6 +22,7 @@ public class Task {
     @Override
     public String toString() {
         String status = concluida ? "[✔]" : "[ ]";
+
         return status +
                 " - [" + prioridade + "] - " +
                 descricao +
@@ -58,7 +61,6 @@ public class Task {
         this.dataCriacao = dataCriacao;
     }
 
-    private static final DateTimeFormatter FORMATTER =
-            DateTimeFormatter.ofPattern("yyyy.MM.dd HH:mm:ss");
+
 
 }

@@ -2,6 +2,7 @@ package com.vinicius.todo.storage;
 
 import com.vinicius.todo.model.Task;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.*;
@@ -15,10 +16,10 @@ public class FileStorage {
             FileWriter writer = new FileWriter(FILE_NAME);
 
             for (Task task : tasks) {
-                writer.write(task.getConcluida() + "; " +
+                writer.write(task.getConcluida() + ";" +
                                  task.getPrioridade() + ";" +
                                  task.getDescricao() + ";" +
-                                 task.getDataCriacao() + "\n");
+                                 task.getDataCriacao().format(Task.FORMATTER) + "\n");
             }
 
             writer.close();
@@ -38,8 +39,10 @@ public class FileStorage {
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(";");
 
-                Task task = new Task(parts[0], "ALTA");
+                Task task = new Task(parts[2], parts[1]);
+
                 task.setConcluida(Boolean.parseBoolean(parts[0]));
+                task.setDataCriacao(LocalDateTime.parse(parts[3], Task.FORMATTER));
 
                 tasks.add(task);
             }

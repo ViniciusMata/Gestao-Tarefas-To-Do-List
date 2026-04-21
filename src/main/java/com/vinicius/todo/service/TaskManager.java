@@ -5,6 +5,7 @@ import com.vinicius.todo.storage.FileStorage;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 public class TaskManager {
 
@@ -22,7 +23,7 @@ public class TaskManager {
 
     //CREATE
     public void addTask(String descricao, String prioridade) {
-        Task task = new Task(descricao, prioridade);
+        Task task = new Task(descricao, prioridade.toUpperCase());
         tasks.add(task);
         storage.save(tasks);
         System.out.println("Tarefa criada com sucesso!");
@@ -37,7 +38,7 @@ public class TaskManager {
             return;
         }
         for (int i = 0; i < tasks.size(); i++) {
-            System.out.println(i + 1 + " - " + tasks.get(i));
+            System.out.println(i + " - " + tasks.get(i));
         }
         saltarLinha();
     }
@@ -49,7 +50,7 @@ public class TaskManager {
             saltarLinha();
             return;
         }
-        Task task = tasks.get(index + 1);
+        Task task = tasks.get(index);
         task.setConcluida(true);
         storage.save(tasks);
         System.out.println("Tarefa marcada como concluída!");
@@ -63,7 +64,7 @@ public class TaskManager {
             saltarLinha();
             return;
         }
-        Task task = tasks.get(index + 1);
+        Task task = tasks.get(index);
         task.setDescricao(novaDescricao);
         storage.save(tasks);
         System.out.println("Tarefa editada com sucesso!");
@@ -77,7 +78,7 @@ public class TaskManager {
             saltarLinha();
             return;
         }
-        tasks.remove(index + 1);
+        tasks.remove(index);
         storage.save(tasks);
         System.out.println("Tarefa removida com sucesso!");
         saltarLinha();
