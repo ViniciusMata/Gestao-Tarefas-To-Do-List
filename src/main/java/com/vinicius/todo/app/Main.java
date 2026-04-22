@@ -1,6 +1,7 @@
 package com.vinicius.todo.app;
 
 import com.vinicius.todo.service.TaskManager;
+import com.vinicius.todo.util.PriorityValidator;
 
 import java.util.Scanner;
 
@@ -37,10 +38,9 @@ public class Main {
                     System.out.print("Digite a descrição: ");
                     String descricao = sc.nextLine();
 
-                    System.out.print("Prioridade: \nALTA \nMEDIA \nBAIXA \nEscolha: ");
-                    String prioridade = sc.nextLine();
+                    String prioridade = PriorityValidator.validatePriority(sc);
 
-                    if (!descricao.isEmpty() && !prioridade.isEmpty()) {
+                    if (!descricao.isEmpty()) {
                         manager.addTask(descricao, prioridade);
                     } else {
                         System.out.println("Descrição não pode ser vazia!");

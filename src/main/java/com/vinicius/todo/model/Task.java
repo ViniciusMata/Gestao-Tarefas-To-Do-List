@@ -21,7 +21,7 @@ public class Task {
 
     @Override
     public String toString() {
-        String status = concluida ? "[✔]" : "[ ]";
+        String status = concluida ? "[✅]" : "[❌]";
 
         return status +
                 " - [" + prioridade + "] - " +

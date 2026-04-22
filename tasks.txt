@@ -1,5 +1,4 @@
-true;ALTA;Teste 0;2026.04.21 17:47:22
-false;ALTA;Teste 1;2026.04.21 17:49:07
-false;MEDIA;Teste 2;2026.04.21 17:47:28
-false;BAIXA;Teste 3;2026.04.21 17:47:34
-false;ALTA;teste 4;2026.04.21 17:51:02
+true;ALTA;Estudar JAVA;2026.04.22 10:23:32
+false;ALTA;Estudar MAVEN;2026.04.22 10:23:54
+false;ALTA;Estudar SringBoot;2026.04.22 10:24:17
+false;MEDIA;Estudar API;2026.04.22 10:25:29
